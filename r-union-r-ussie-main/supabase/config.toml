@@ -1,0 +1,7 @@
+project_id = "qdnuzivkstzwkynynlhk"
+
+[functions.generate-report]
+verify_jwt = false
+
+[functions.generate-document]
+verify_jwt = false

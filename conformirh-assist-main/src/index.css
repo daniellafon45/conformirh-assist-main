@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #1A1A2E;
+    --color-primary-hover: #2d2d4e;
+    --color-primary-light: #EFF6FF;
+    --color-primary-text: #FFFFFF;
+    --color-secondary: #457B9D;
+    --color-accent: #E63946;
+    --color-success: #2A9D8F;
+    --color-warning: #E9C46A;
+    --background: 0 0% 100%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 90% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 90% 95%;
+    --secondary-foreground: 220 90% 45%;
+
+    --muted: 210 20% 98%;
+    --muted-foreground: 215 16% 55%;
+
+    --accent: 215 90% 95%;
+    --accent-foreground: 220 90% 45%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 92%;
+    --input: 214 20% 92%;
+    --ring: 220 90% 55%;
+
+    --radius: 1.25rem;
+
+    --sidebar-background: 220 90% 55%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 220 90% 55%;
+    --sidebar-accent: 220 90% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 90% 60%;
+    --sidebar-ring: 0 0% 100%;
+    --sidebar-muted: 220 90% 65%;
+  }
+
+  .dark {
+    --background: 240 27% 8%;
+    --foreground: 210 40% 98%;
+    --card: 240 27% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 240 27% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 240 27% 14%;
+    --secondary: 203 38% 44%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 20% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 355 78% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 20% 22%;
+    --input: 240 20% 22%;
+    --ring: 213 27% 84%;
+    --sidebar-background: 240 27% 8%;
+    --sidebar-foreground: 240 5% 96%;
+    --sidebar-primary: 355 78% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 355 78% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* TipTap editor styles */
+.tiptap-editor .ProseMirror {
+  @apply outline-none min-h-[500px] p-6;
+}
+
+.tiptap-editor .ProseMirror h1 {
+  @apply text-3xl font-bold mb-4 mt-6;
+}
+
+.tiptap-editor .ProseMirror h2 {
+  @apply text-2xl font-semibold mb-3 mt-5;
+}
+
+.tiptap-editor .ProseMirror h3 {
+  @apply text-xl font-semibold mb-2 mt-4;
+}
+
+.tiptap-editor .ProseMirror p {
+  @apply mb-3 leading-relaxed;
+}
+
+.tiptap-editor .ProseMirror ul {
+  @apply list-disc pl-6 mb-3;
+}
+
+.tiptap-editor .ProseMirror ol {
+  @apply list-decimal pl-6 mb-3;
+}
+
+.tiptap-editor .ProseMirror li {
+  @apply mb-1;
+}
+
+.tiptap-editor .ProseMirror hr {
+  @apply my-6 border-border;
+}
+
+.tiptap-editor .ProseMirror mark {
+  @apply bg-accent/20 px-1 rounded;
+}
+
+.tiptap-editor .ProseMirror table {
+  @apply border-collapse w-full mb-4;
+}
+
+.tiptap-editor .ProseMirror th,
+.tiptap-editor .ProseMirror td {
+  @apply border border-border p-2 text-left;
+}
+
+.tiptap-editor .ProseMirror th {
+  @apply bg-muted font-semibold;
+}
+
+.tiptap-editor .ProseMirror blockquote {
+  @apply border-l-4 border-secondary pl-4 italic my-4 text-muted-foreground;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon-spinning {
+  display: inline-block;
+  animation: spin 1.5s linear infinite;
+}

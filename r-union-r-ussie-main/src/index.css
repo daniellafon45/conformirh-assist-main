@@ -1,0 +1,531 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 40% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 13%;
+
+    --primary: 216 72% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --primary-light: 216 72% 95%;
+    --primary-glow: 210 100% 45%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 40% 13%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 210 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 216 72% 30%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 216 72% 22%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 72% 28%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 216 50% 35%;
+    --sidebar-ring: 210 100% 60%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(216, 72%, 30%) 0%, hsl(210, 100%, 45%) 100%);
+    --shadow-card: 0 1px 3px 0 hsl(220 40% 13% / 0.06), 0 1px 2px -1px hsl(220 40% 13% / 0.06);
+    --shadow-elevated: 0 10px 25px -5px hsl(216 72% 30% / 0.12), 0 8px 10px -6px hsl(216 72% 30% / 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DOCUMENT THEME — Styles for the rich text editor
+   Mirrors the PDF export theme so WYSIWYG is true.
+   Uses --doc-brand-* CSS vars set on the editor wrapper.
+   ═══════════════════════════════════════════ */
+
+.ProseMirror {
+  font-family: var(--doc-brand-font, Calibri, Arial, sans-serif);
+  font-size: 11pt;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+/* Headings */
+.ProseMirror h1 {
+  color: var(--doc-brand-primary, #1e3a5f);
+  font-family: var(--doc-brand-font, Calibri, Arial, sans-serif);
+  font-size: 16pt;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 24px 0 8px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--doc-brand-secondary, #4a5568);
+}
+
+.ProseMirror h2 {
+  color: var(--doc-brand-primary, #1e3a5f);
+  font-family: var(--doc-brand-font, Calibri, Arial, sans-serif);
+  font-size: 12pt;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 4px solid var(--doc-brand-accent, #3b82f6);
+}
+
+.ProseMirror h3 {
+  color: var(--doc-brand-secondary, #4a5568);
+  font-size: 11pt;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+/* Paragraphs */
+.ProseMirror p {
+  margin-bottom: 8px;
+  text-align: justify;
+}
+
+/* Tables */
+.ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 10pt;
+}
+
+.ProseMirror table thead tr,
+.ProseMirror table tr:first-child th {
+  background-color: var(--doc-brand-primary, #1e3a5f);
+  color: #ffffff;
+}
+
+.ProseMirror table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-family: var(--doc-brand-font, Calibri, Arial, sans-serif);
+  border: 1px solid var(--doc-brand-primary, #1e3a5f);
+}
+
+.ProseMirror table td {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.ProseMirror table tbody tr:nth-child(even) {
+  background-color: color-mix(in srgb, var(--doc-brand-primary, #1e3a5f) 5%, white);
+}
+
+/* Blockquotes / info boxes */
+.ProseMirror blockquote {
+  border-left: 4px solid var(--doc-brand-accent, #3b82f6);
+  padding: 12px 16px;
+  margin: 16px 0;
+  border-radius: 0 4px 4px 0;
+  background: color-mix(in srgb, var(--doc-brand-primary, #1e3a5f) 5%, white);
+  font-style: normal;
+  color: #374151;
+  font-size: 10pt;
+}
+
+/* Horizontal rules */
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 16px 0;
+}
+
+/* Lists */
+.ProseMirror ul, .ProseMirror ol {
+  margin: 8px 0 12px 20px;
+}
+
+.ProseMirror li {
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+/* Links */
+.ProseMirror a {
+  color: var(--doc-brand-accent, #3b82f6);
+  text-decoration: underline;
+}
+
+/* Images */
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0;
+  border-radius: 4px;
+}
+
+/* Custom document classes that survive TipTap parsing (inline HTML) */
+.ProseMirror .document-wrapper {
+  font-family: var(--doc-brand-font, Calibri, Arial, sans-serif);
+  font-size: 11pt;
+  line-height: 1.6;
+}
+
+.ProseMirror .document-title-block {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.ProseMirror .document-main-title {
+  font-size: 15pt;
+  font-weight: 700;
+  color: var(--doc-brand-primary, #1e3a5f);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 6px 0;
+}
+
+.ProseMirror .document-subtitle {
+  font-size: 10pt;
+  color: #6b7280;
+  font-style: italic;
+  margin: 0 0 16px 0;
+}
+
+.ProseMirror .title-divider {
+  border: none;
+  border-top: 3px solid var(--doc-brand-primary, #1e3a5f);
+  width: 60%;
+  margin: 0 auto 24px auto;
+}
+
+.ProseMirror .doc-section {
+  margin-bottom: 20px;
+}
+
+.ProseMirror .section-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--doc-brand-primary, #1e3a5f);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-left: 4px solid var(--doc-brand-accent, #3b82f6);
+  background: color-mix(in srgb, var(--doc-brand-primary, #1e3a5f) 6%, white);
+  margin: 0 0 12px 0;
+}
+
+.ProseMirror .subsection-title {
+  font-size: 11pt;
+  font-weight: 600;
+  color: #374151;
+  margin: 14px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ProseMirror .section-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 20px 0;
+}
+
+.ProseMirror .info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+}
+
+.ProseMirror .info-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dotted #e5e7eb;
+}
+
+.ProseMirror .info-label {
+  font-weight: 600;
+  color: #374151;
+  min-width: 180px;
+  flex-shrink: 0;
+  font-size: 10.5pt;
+}
+
+.ProseMirror .info-value {
+  color: #1a1a1a;
+  font-size: 10.5pt;
+}
+
+.ProseMirror .doc-paragraph {
+  margin-bottom: 10px;
+  text-align: justify;
+  line-height: 1.6;
+}
+
+.ProseMirror .article {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ProseMirror .article-number {
+  font-weight: 700;
+  color: var(--doc-brand-primary, #1e3a5f);
+  min-width: 32px;
+  flex-shrink: 0;
+  font-size: 11pt;
+}
+
+.ProseMirror .article-content {
+  flex: 1;
+}
+
+.ProseMirror .article-title {
+  color: var(--doc-brand-primary, #1e3a5f);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.ProseMirror .info-box,
+.ProseMirror .legal-note {
+  background: color-mix(in srgb, var(--doc-brand-accent, #3b82f6) 8%, white);
+  border-left: 4px solid var(--doc-brand-accent, #3b82f6);
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 10pt;
+  color: #374151;
+}
+
+.ProseMirror .legal-warning,
+.ProseMirror .warning-note {
+  background: #fff7ed;
+  border-left: 4px solid #f97316;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 10pt;
+  color: #7c2d12;
+}
+
+.ProseMirror .important-note {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 10pt;
+  color: #7f1d1d;
+}
+
+.ProseMirror .doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 10pt;
+}
+
+.ProseMirror .doc-table thead tr {
+  background: var(--doc-brand-primary, #1e3a5f);
+  color: white;
+}
+
+.ProseMirror .doc-table thead th {
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.ProseMirror .doc-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--doc-brand-primary, #1e3a5f) 5%, white);
+}
+
+.ProseMirror .doc-table tbody td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.ProseMirror .doc-table tfoot tr {
+  background: #f3f4f6;
+  font-weight: 700;
+}
+
+.ProseMirror .doc-table tfoot td {
+  padding: 9px 12px;
+  border-top: 2px solid var(--doc-brand-primary, #1e3a5f);
+}
+
+.ProseMirror .doc-list {
+  margin: 8px 0 12px 20px;
+}
+
+.ProseMirror .doc-list li {
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.ProseMirror .signature-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--doc-brand-primary, #1e3a5f);
+  flex-wrap: wrap;
+}
+
+.ProseMirror .signature-block {
+  flex: 1;
+  min-width: 160px;
+}
+
+.ProseMirror .signature-block .role-title,
+.ProseMirror .signature-role {
+  font-weight: 700;
+  color: var(--doc-brand-primary, #1e3a5f);
+  text-transform: uppercase;
+  font-size: 9pt;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.ProseMirror .signature-line {
+  border-bottom: 1px solid #374151;
+  height: 36px;
+  margin-bottom: 6px;
+}
+
+.ProseMirror .signature-field {
+  font-size: 9.5pt;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.ProseMirror .signature-note {
+  font-size: 8pt;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.ProseMirror .legal-disclaimer {
+  font-size: 8pt;
+  color: #9ca3af;
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.ProseMirror .compliance-badge {
+  display: inline-block;
+  background-color: var(--doc-brand-primary, #1e3a5f);
+  color: #ffffff;
+  font-size: 7.5pt;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-left: 8px;
+}
+
+.ProseMirror .chart-container {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.ProseMirror .chart-title {
+  color: var(--doc-brand-primary, #1e3a5f);
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.ProseMirror .chart-caption {
+  font-size: 8.5pt;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ─── Columns Layout ─────────────────────────────────── */
+.ProseMirror .doc-columns-wrapper {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin: 12px 0;
+  position: relative;
+}
+
+.ProseMirror .doc-columns-wrapper .doc-column {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ProseMirror .doc-columns-wrapper .doc-column:not(:last-child) {
+  border-right: 1px solid #e5e7eb;
+  padding-right: 20px;
+}
+
+.ProseMirror .doc-columns-wrapper:hover::before {
+  content: attr(data-columns) ' colonnes';
+  position: absolute;
+  top: -18px;
+  left: 0;
+  font-size: 9pt;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 1px 6px;
+  border-radius: 3px;
+  pointer-events: none;
+}
